@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>  
+<CodeSnippets  xmlns="https://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">  
+	<_locDefinition xmlns="urn:locstudio">  
+		<_locDefault _loc="locNone" />  
+		<_locTag _loc="locData">Title</_locTag>  
+		<_locTag _loc="locData">Description</_locTag>  
+		<_locTag _loc="locData">Author</_locTag>  
+		<_locTag _loc="locData">ToolTip</_locTag>  
+		<_locTag _loc="locData">Default</_locTag>  
+	</_locDefinition>  
+	<CodeSnippet Format="1.0.0">  
+		<Header>  
+			<Title>TxTryCatchWrap</Title>  
+			<Shortcut>txwrap</Shortcut>  
+			<Description>Snippet for Transacted Try-Catch.</Description>  
+			<Author>Pattern adapted from  Erland Sommarskog's error handling examples</Author>  
+			<SnippetTypes>  
+				<SnippetType>SurroundsWith</SnippetType>  
+			</SnippetTypes>  
+		</Header>  
+		<Snippet>  
+ 
+			<Code Language="SQL">
+				<![CDATA[  
+				
+SET NOCOUNT, XACT_ABORT ON				
+DECLARE @NoWaitMsg NVARCHAR(500)
+
+BEGIN TRY
+
+	BEGIN TRANSACTION
+
+	$selected$   
+
+	COMMIT TRANSACTION
+	
+	SET @NoWaitMsg = CAST(SYSUTCDATETIME() AS NVARCHAR(25)) + ' |  Committed the changes'
+	RAISERROR (@NoWaitMsg, 0, 1) WITH NOWAIT
+
+
+END TRY
+BEGIN CATCH
+	
+	IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION
+	;THROW
+
+END CATCH
+]]>  
+			</Code>  
+		</Snippet>  
+	</CodeSnippet>  
+</CodeSnippets>  
